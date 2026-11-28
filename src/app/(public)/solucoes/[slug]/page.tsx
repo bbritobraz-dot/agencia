@@ -257,6 +257,15 @@ export default async function ServiceDetailPage({
               </Link>
             </div>
             <ServiceProjects slug={service.slug} />
+            {service.slug === 'sites-e-landing-pages' && (
+              <p className="mt-8 text-sm text-[#4c524b]">
+                É do Oeste do Paraná?{' '}
+                <Link href="/criacao-de-sites" className="font-semibold text-[#27594F] underline-offset-4 hover:underline">
+                  Veja a criação de sites na sua cidade
+                </Link>
+                .
+              </p>
+            )}
           </div>
         </section>
       )}

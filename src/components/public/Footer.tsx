@@ -95,6 +95,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/criacao-de-sites" className="text-[#E8E7DF]/80 hover:text-white transition-colors">
+                  Criação de sites no Oeste do PR
+                </Link>
+              </li>
+              <li>
                 <Link href="/projetos" className="text-[#E8E7DF]/80 hover:text-white transition-colors">
                   Projetos
                 </Link>

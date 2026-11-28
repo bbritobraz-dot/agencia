@@ -141,6 +141,8 @@ export function portfolioImageStyle(p: AuthorizedPortfolioItem): { backgroundIma
 // Ordem = ordem de exibição (os 6 primeiros aparecem em "Todos" na home)
 export const AUTHORIZED_PORTFOLIO: AuthorizedPortfolioItem[] = [
   { id: 'ozimme-loja', client: 'Ozimme', segment: 'Loja virtual de básicos premium', type: 'ecommerce', imageUrl: '/portfolio/ozimme-loja.webp', frame: 'screen', liveUrl: 'https://ozimme.com.br' },
+  { id: 'tankent', client: 'Tankent Aquecedores', segment: 'Assistência técnica de aquecedores · Rio de Janeiro', type: 'site', imageUrl: '/portfolio/tankent.webp', frame: 'screen' },
+  { id: 'porto-seguro-destinos', client: 'Porto Seguro Destinos', segment: 'Passeios privativos · Porto Seguro (BA)', type: 'site', imageUrl: '/portfolio/porto-seguro-destinos.webp', frame: 'screen' },
   { id: 'bellatrix', client: 'Bellatrix Persianas', segment: 'Persianas sob medida, com simulador de orçamento', type: 'site', imageUrl: '/portfolio/bellatrix.webp', frame: 'screen', liveUrl: 'https://www.persianasfoz.com.br' },
   { id: 'olivertur', client: 'Olivertur Turismo', segment: 'Turismo receptivo, site em 3 idiomas', type: 'site', imageUrl: '/portfolio/olivertur.webp', frame: 'screen', liveUrl: 'https://www.oliverturfoz.com.br' },
   { id: 'tamara-rahall', client: 'Tâmara Rahall', segment: 'Nutricionista · consultas presenciais e online', type: 'site', imageUrl: '/portfolio/tamara.webp', frame: 'screen', liveUrl: 'https://tamara-rho.vercel.app' },

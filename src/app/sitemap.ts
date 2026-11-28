@@ -3,6 +3,7 @@ import { SITE_URL } from '@/lib/seo';
 import { RUNA_SERVICES } from '@/config/services';
 import { RUNA_BLOG_POSTS } from '@/config/blog';
 import { RUNA_SEGMENTS } from '@/config/segments';
+import { CIDADES_SITES } from '@/config/cidades-sites';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
@@ -107,5 +108,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticRoutes, ...serviceRoutes, ...segmentRoutes, ...blogRoutes];
+  // Páginas "Criação de sites em [cidade]": só as publicadas (publicada: true em cidades-sites.ts)
+  const cityRoutes: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/criacao-de-sites`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
+    ...CIDADES_SITES.map((c) => ({
+      url: `${baseUrl}/criacao-de-sites/${c.slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: c.perfil === 'polo' ? 0.8 : 0.7,
+    })),
+  ];
+
+  return [...staticRoutes, ...serviceRoutes, ...segmentRoutes, ...cityRoutes, ...blogRoutes];
 }

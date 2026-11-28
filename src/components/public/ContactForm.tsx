@@ -50,7 +50,13 @@ export function ContactWhatsAppCard() {
   );
 }
 
-export function ContactForm({ initialService }: { initialService?: string }) {
+/** Página de onde o formulário foi enviado (ex.: página de cidade), registrada no CRM */
+export interface ContactOrigin {
+  page: string;
+  label: string;
+}
+
+export function ContactForm({ initialService, origin }: { initialService?: string; origin?: ContactOrigin }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
@@ -93,6 +99,8 @@ export function ContactForm({ initialService }: { initialService?: string }) {
           marketing_consent: marketingConsent,
           honeypot,
           utms,
+          origin_page: origin?.page,
+          origin_label: origin?.label,
         }),
       });
 

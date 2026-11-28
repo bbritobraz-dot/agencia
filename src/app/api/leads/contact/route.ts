@@ -89,6 +89,13 @@ export async function POST(request: NextRequest) {
     const referrer = sanitizeText(utms.referrer, 250) || null;
     const landingPage = sanitizeText(utms.landing_page, 180) || '/contato';
 
+    // Página de cidade (/criacao-de-sites/...): registra de qual cidade veio o lead
+    const originPage = sanitizeText(body.origin_page, 180);
+    const originLabel = sanitizeText(body.origin_label, 120);
+    const cityOrigin =
+      /^\/criacao-de-sites\/[a-z0-9-]+$/.test(originPage) && originLabel ? { page: originPage, label: originLabel } : null;
+    const leadSource = cityOrigin ? `Página de cidade: ${cityOrigin.label}` : 'Formulário Comercial';
+
     const supabase = createAdminServiceClient();
 
     const { data: leadRecord, error: leadError } = await supabase
@@ -110,7 +117,7 @@ export async function POST(request: NextRequest) {
           : [`Interesse direto em ${matchedService.title}`],
         recommended_service: matchedService.title,
         recommended_services: [matchedService.title],
-        source: 'Formulário Comercial',
+        source: leadSource,
         utm_source: utmSource,
         utm_medium: utmMedium,
         utm_campaign: utmCampaign,
@@ -151,10 +158,12 @@ export async function POST(request: NextRequest) {
       actor_name: 'Sistema RUNA',
       activity_type: 'lead_created',
       to_stage: 'novo_lead',
-      title: 'Lead criado via Formulário Comercial',
-      description: challengeSummary
-        ? `Interesse em ${matchedService.title}. Mensagem: "${challengeSummary}"`
-        : `Solicitação comercial para ${matchedService.title}.`,
+      title: cityOrigin ? `Lead criado na página ${cityOrigin.label}` : 'Lead criado via Formulário Comercial',
+      description:
+        (challengeSummary
+          ? `Interesse em ${matchedService.title}. Mensagem: "${challengeSummary}"`
+          : `Solicitação comercial para ${matchedService.title}.`) +
+        (cityOrigin ? ` Enviado em ${cityOrigin.page} (primeira página da visita: ${landingPage}).` : ''),
     });
 
     return NextResponse.json({
